@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Fotos que Vendem</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  max-width: 430px;
+  margin: 0 auto;
+  background: #f4f4f4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── CORES ── */
+.bg-purple { background: #1a0827; }
+.bg-light  { background: #f4f4f4; }
+.bg-white  { background: #ffffff; }
+
+/* ── HERO ── */
+.hero {
+  background: #1a0827;
+  padding: 24px 20px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: #7BFF4F; }
+
+.hero-checks {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.hero-checks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.check-icon {
+  width: 22px; height: 22px;
+  background: #22C55E;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #fff;
+}
+
+/* ── COMPARAÇÃO ── */
+.compare-block {
+  width: 100%;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  position: relative;
+}
+
+.compare-row .arrow-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px; height: 44px;
+  background: #22C55E;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  z-index: 2;
+  color: #fff;
+}
+
+.compare-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #2a1540;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.compare-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.compare-label {
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  background: #1a0827;
+}
+
+.label-bad  { color: #FF4444; }
+.label-good { color: #22C55E; }
+
+/* ── SECTION SEPARATOR ── */
+.sec-purple {
+  background: #1a0827;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.sec-light {
+  background: #f4f4f4;
+  padding: 28px 20px;
+}
+
+.sec-white {
+  background: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+/* ── TYPOGRAPHY ── */
+.t-white  { color: #fff; }
+.t-black  { color: #1a1a1a; }
+.t-gray   { color: #444; }
+.t-purple { color: #9B30FF; }
+.t-green  { color: #22C55E; }
+.t-red    { color: #EF4444; }
+.t-gold   { color: #F5A623; }
+
+h2.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+p.section-text {
+  font-size: 13px;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+/* ── STOP LOSING SALES ── */
+.stop-banner {
+  background: #1a0827;
+  padding: 22px 20px;
+  text-align: center;
+}
+
+.stop-banner h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+.down-arrow {
+  font-size: 28px;
+  color: #22C55E;
+  margin: 14px 0 0;
+  display: block;
+}
+
+/* ── PAIN SECTION ── */
+.pain-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #ddd;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.pain-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.pain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.pain-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #1a1a1a;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.pain-list li .xi {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  background: #EF4444;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  margin-top: 1px;
+}
+
+/* ── RED ALERT BOX ── */
+.alert-red {
+  background: #EF4444;
+  border-radius: 12px;
+  padding: 22px 18px;
+  text-align: center;
+  margin: 0 0 0;
+}
+
+.alert-red .alert-icon { font-size: 30px; margin-bottom: 8px; }
+.alert-red p {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.35;
+}
+
+/* ── SOLUTION SECTION ── */
+.solution-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.solution-title span { color: #22C55E; font-weight: 800; }
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #2a1242;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.feature-item .fi-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.feature-item p {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.result-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  margin: 22px 0 28px;
+  line-height: 1.4;
+}
+
+/* ── HOW IT WORKS ── */
+.how-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 18px;
+}
+
+.step-label {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.step-label span { color: #9B30FF; font-weight: 800; }
+
+.step-img {
+  width: 75%;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #2a1242;
+  aspect-ratio: 3/4;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.step-img.wide { aspect-ratio: 4/3; }
+.step-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+.product-box {
+  background: #2a1242;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-box .pb-icon { font-size: 40px; }
+
+.product-box-label {
+  background: #3d1a60;
+  border-radius: 8px;
+  padding: 14px 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.result-checks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.result-checks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.result-checks li span.hl-green { color: #22C55E; }
+.result-checks li span.hl-purple { color: #BB66FF; }
+
+/* ── SOCIAL PROOF ── */
+.stars-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.stars svg { width: 28px; height: 28px; }
+
+.stars-num { font-size: 28px; font-weight: 900; color: #F5A623; }
+.stars-count { font-size: 12px; color: #aaa; margin-bottom: 18px; text-align: center; }
+
+.section-subtitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+/* ── FACEBOOK COMMENTS ── */
+.fb-comments-wrap {
+  background: #fff;
+  border-radius: 12px;
+  padding: 4px 0 8px;
+}
+
+.fb-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.fb-comment {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 6px 0 2px;
+}
+
+.fb-av {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #fff;
+}
+
+.fb-av-1  { background: linear-gradient(135deg,#f093fb,#f5576c); }
+.fb-av-2  { background: linear-gradient(135deg,#4facfe,#00f2fe); }
+.fb-av-3  { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+.fb-av-4  { background: linear-gradient(135deg,#fa709a,#fee140); }
+.fb-av-5  { background: linear-gradient(135deg,#a18cd1,#fbc2eb); }
+.fb-av-6  { background: linear-gradient(135deg,#ff9a9e,#fecfef); }
+.fb-av-7  { background: linear-gradient(135deg,#667eea,#764ba2); }
+.fb-av-8  { background: linear-gradient(135deg,#f6d365,#fda085); }
+
+.fb-comment-body { flex: 1; min-width: 0; }
+
+.fb-bubble {
+  background: #f0f2f5;
+  border-radius: 18px;
+  padding: 8px 14px;
+  margin-bottom: 3px;
+  display: block;
+  max-width: 100%;
+  text-align: left;
+}
+
+.fb-bubble .fb-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #050505;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.fb-bubble .fb-badge {
+  display: inline-block;
+  background: #9B30FF;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.fb-bubble .fb-text {
+  font-size: 13.5px;
+  color: #050505;
+  line-height: 1.5;
+}
+
+.fb-comment-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 6px;
+  margin-bottom: 2px;
+}
+
+.fb-comment-footer span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #65676b;
+  cursor: pointer;
+}
+
+.fb-comment-footer span.liked { color: #1877f2; }
+.fb-comment-footer .fba-time { font-weight: 400; color: #65676b; }
+
+.fb-react-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border: 1px solid #e4e6eb;
+  border-radius: 20px;
+  padding: 2px 7px 2px 5px;
+  font-size: 12px;
+  color: #65676b;
+  box-shadow: 0 1px 3px #0001;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.fb-comment-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.fb-see-more {
+  font-size: 13px;
+  font-weight: 700;
+  color: #65676b;
+  text-align: center;
+  padding: 10px 0 4px;
+  cursor: pointer;
+  border-top: 1px solid #e4e6eb;
+  margin: 8px 12px 0;
+}
+
+/* ── BONUSES ── */
+.bonus-title {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  color: #1a1a1a;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.bonus-title span { color: #9B30FF; }
+
+.bonus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bonus-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #2a1242;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.bonus-thumb {
+  width: 60px; height: 60px;
+  background: #3d1a60;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.bonus-text strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+
+.bonus-text p { font-size: 12px; color: #bbb; line-height: 1.4; }
+
+.price-note {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.price-note s { color: #EF4444; font-weight: 700; }
+
+.value-text {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.value-text span { color: #9B30FF; }
+
+/* ── BUNDLE IMAGE ── */
+.bundle-img {
+  background: linear-gradient(160deg, #2a0e50, #1a0827);
+  border-radius: 16px;
+  padding: 30px 20px 20px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.bundle-products {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.bundle-book {
+  background: #3d1a60;
+  border-radius: 6px;
+  padding: 12px 10px;
+  font-size: 10px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  width: 65px;
+}
+
+.bundle-main {
+  background: #4a1a70;
+  border-radius: 8px;
+  padding: 14px 12px;
+  font-size: 11px;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bundle-main .bm-icon { font-size: 22px; }
+
+.approved-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #F5A623, #d4880c);
+  border-radius: 50%;
+  width: 70px; height: 70px;
+  flex-direction: column;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 auto 16px;
+  box-shadow: 0 4px 16px #F5A62388;
+  display: block;
+  padding: 14px 8px;
+  line-height: 1.2;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-label {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.countdown-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.countdown-box {
+  background: #EF4444;
+  border-radius: 10px;
+  padding: 12px 20px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.countdown-num { font-size: 28px; font-weight: 900; color: #fff; display: block; line-height: 1; }
+.countdown-unit { font-size: 10px; font-weight: 700; color: #ffcccc; text-transform: uppercase; letter-spacing: 1px; }
+
+.countdown-note {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.countdown-note span { color: #F5A623; }
+
+/* ── PRICE ── */
+.price-de {
+  text-align: center;
+  font-size: 16px;
+  color: #aaa;
+  text-decoration: line-through;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.price-por {
+  text-align: center;
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.price-main {
+  text-align: center;
+  font-size: 64px;
+  font-weight: 900;
+  color: #22FF66;
+  line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: 0 0 30px #22FF6644;
+}
+
+.price-vista {
+  text-align: center;
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.price-vista strong { color: #22FF66; }
+
+.badge-vitalicio {
+  display: inline-block;
+  background: #9B30FF;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 24px;
+  border-radius: 6px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ── CTA BUTTON ── */
+.btn-green {
+  display: block;
+  width: 100%;
+  background: #22FF66;
+  color: #1a0827;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 18px 16px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 30px #22FF6655;
+  transition: filter 0.15s;
+  margin-bottom: 16px;
+}
+
+.btn-green:hover { filter: brightness(1.1); }
+
+/* ── TRUST BADGES ── */
+.trust-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #bbb;
+  font-weight: 600;
+  text-align: center;
+}
+
+.trust-item .ti-icon { font-size: 22px; }
+
+/* ── GUARANTEE ── */
+.guarantee-sec {
+  background: #1a0827;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.gar-badge {
+  width: 110px; height: 110px;
+  background: linear-gradient(135deg, #F5A623, #d4880c);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 6px 30px #F5A62366;
+  border: 3px solid #fff3;
+}
+
+.gar-badge .gar-top    { font-size: 9px; font-weight: 800; color: #fff; letter-spacing: 2px; text-transform: uppercase; }
+.gar-badge .gar-num    { font-size: 36px; font-weight: 900; color: #fff; line-height: 1; }
+.gar-badge .gar-bottom { font-size: 8px; font-weight: 800; color: #fff; letter-spacing: 1.5px; text-transform: uppercase; }
+.gar-badge .gar-label  { font-size: 7px; font-weight: 700; color: #ffe0aa; text-transform: uppercase; letter-spacing: 2px; margin-top: 2px; }
+
+.gar-title { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 12px; }
+
+.gar-text { font-size: 14px; color: #ccc; line-height: 1.65; }
+.gar-text strong { color: #fff; }
+
+/* ── AUTHORS ── */
+.authors-sec {
+  background: #f4f4f4;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.author-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.author-photo {
+  aspect-ratio: 1/1;
+  background: #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px;
+}
+
+.author-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.authors-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+}
+
+.authors-title span { color: #9B30FF; }
+
+.authors-text {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.authors-text strong { color: #1a1a1a; font-weight: 700; }
+.authors-text .t-purple { color: #9B30FF; }
+
+/* ── FAQ ── */
+.faq-sec {
+  background: #f4f4f4;
+  padding: 10px 20px 28px;
+}
+
+.faq-title { font-size: 22px; font-weight: 900; color: #1a1a1a; margin-bottom: 16px; }
+
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+
+.faq-item {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px #0001;
+}
+
+.faq-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 16px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1a1a1a;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.35;
+}
+
+.faq-arrow { font-size: 16px; flex-shrink: 0; color: #555; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+.faq-body {
+  display: none;
+  padding: 0 16px 16px;
+  font-size: 13px;
+  color: #9B30FF;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.faq-item.open .faq-body { display: block; }
+
+/* ── FINAL CTA ── */
+.final-sec {
+  background: #1a0827;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.final-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.final-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.final-check .check-icon { background: #22C55E; }
+
+/* ── FOOTER ── */
+footer {
+  background: #0e0520;
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.7;
+}
+
+footer a { color: #666; text-decoration: none; }
+</style>
+  <script>
+    window.pixelId = "688e199f538b6e356372f414";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <h1>TRANSFORME FOTOS AMADORAS EM FOTOS E VÍDEOS <span>QUE VENDEM</span> (USANDO IA)</h1>
+
+  <ul class="hero-checks">
+    <li><span class="check-icon">✓</span> Apenas COPIAR e COLAR</li>
+    <li><span class="check-icon">✓</span> Acesso <strong>VITALÍCIO</strong></li>
+    <li><span class="check-icon">✓</span> Faça Tudo pelo Celular</li>
+    <li><span class="check-icon">✓</span> Não Precisa Pagar Assinatura</li>
+    <li><span class="check-icon">✓</span> Não é ChatGPT</li>
+  </ul>
+
+  <!-- 3 blocos de foto -->
+  <div style="display:flex;flex-direction:column;gap:0;width:100%;">
+    <img src="img/foto1.jpeg" alt="" style="width:100%;display:block;margin-bottom:12px;">
+    <img src="img/foto2.jpg" alt="" style="width:100%;display:block;margin-bottom:12px;">
+    <img src="img/foto3.png" alt="" style="width:100%;display:block;">
+  </div>
+</section>
+
+<!-- ═══ STOP BANNER ═══ -->
+<div class="stop-banner">
+  <h2>Pare de PERDER VENDAS<br>por causa das suas fotos!</h2>
+  <span class="down-arrow">↓</span>
+</div>
+
+<!-- ═══ DOR ═══ -->
+<section class="sec-light">
+  <h2 class="section-title t-black" style="margin-bottom:14px;">Foto Amadora<br><span class="t-red">NÃO GERA DESEJO!</span></h2>
+
+  <div class="pain-img">
+    <img src="img/amadora.png" alt="Foto amadora" style="width:100%;height:100%;object-fit:cover;">
+  </div>
+
+  <ul class="pain-list">
+    <li><span class="xi">✕</span> A cliente <strong>não sabe qual é o caimento</strong> do produto.</li>
+    <li><span class="xi">✕</span> A cliente <strong>não consegue se imaginar</strong> usando o produto.</li>
+    <li><span class="xi">✕</span> Foto no tapetinho/cabide <strong>desvaloriza seu produto</strong>.</li>
+  </ul>
+
+  <div class="alert-red">
+    <div class="alert-icon">⚠️</div>
+    <p>Resultado:<br>Você <strong>PERDE VENDA TODO DIA</strong> por causa disso!</p>
+  </div>
+</section>
+
+<!-- ═══ SOLUÇÃO ═══ -->
+<section class="sec-purple">
+  <p class="solution-title">É justamente por isso que você precisa do <span>Gerador de Fotos que Vendem</span></p>
+
+  <div class="feature-list">
+    <div class="feature-item">
+      <span class="fi-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <rect x="7" y="2" width="10" height="20" rx="2" fill="#22C55E"/>
+          <rect x="9" y="18" width="6" height="1.5" rx="0.75" fill="#fff" opacity="0.7"/>
+          <rect x="9.5" y="5" width="5" height="8" rx="1" fill="#fff" opacity="0.3"/>
+        </svg>
+      </span>
+      <p>Faça tudo no celular</p>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C8.5 3 6 5.5 6 8.5c0 2 1 3.8 2.5 4.8V15h7v-1.7C17 12.3 18 10.5 18 8.5 18 5.5 15.5 3 12 3z" fill="#22C55E"/>
+          <rect x="8.5" y="15" width="7" height="1.5" rx="0.75" fill="#22C55E"/>
+          <rect x="9.5" y="17.5" width="5" height="1.5" rx="0.75" fill="#22C55E"/>
+          <path d="M10 8.5h4M12 6.5v4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <p>Mesmo se você não sabe nada de Internet</p>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="13" r="8" fill="#22C55E"/>
+          <path d="M12 9v4l2.5 2.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 3h4" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 3v2" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <p>Fotos ficam prontas em segundos</p>
+    </div>
+  </div>
+
+  <p class="result-text">Criado para quem quer<br><strong>resultado sem esforço.</strong></p>
+</section>
+
+<!-- ═══ COMO FUNCIONA ═══ -->
+<section class="sec-purple" style="padding-top:0;">
+  <p class="how-title">Como funciona:</p>
+
+  <!-- Passo 1 -->
+  <p class="step-label t-white"><span>1)</span> Envie a foto do seu produto na IA</p>
+  <div class="step-img">
+    <img src="img/amadora.png" alt="Envie a foto do produto" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+  </div>
+
+  <!-- Passo 2 -->
+  <p class="step-label t-white"><span>2)</span> Copie e Cole os meus <strong style="color:#fff;">Modelos de Textos Prontos</strong></p>
+  <img src="img/lala.png" alt="Modelos de textos prontos" style="width:75%;border-radius:12px;display:block;margin:0 auto 20px;">
+
+  <!-- Passo 3 -->
+  <div style="margin-top:20px;">
+    <p class="step-label t-white"><span>3)</span> Receba a foto pronta em segundos</p>
+    <div class="step-img" style="border-radius:12px;overflow:hidden;margin-bottom:16px;">
+      <img src="img/foto-pronta.png" alt="Foto pronta em segundos" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+    </div>
+  </div>
+
+  <ul class="result-checks">
+    <li><span class="check-icon">✓</span> Super fácil e rápido</li>
+    <li><span class="check-icon">✓</span> Qualidade <span class="hl-purple">PROFISSIONAL</span></li>
+    <li><span class="check-icon">✓</span> Gera <span class="hl-green">DESEJO</span> e <span class="hl-green">VENDAS</span></li>
+    <li><span class="check-icon">✓</span> Funciona no celular</li>
+  </ul>
+</section>
+
+<!-- ═══ AVALIAÇÕES ═══ -->
+<section class="sec-purple" style="padding-top:0;">
+  <div class="stars-row">
+    <div class="stars">
+      <svg viewBox="0 0 24 24" fill="#F5A623"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="#F5A623"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="#F5A623"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="#F5A623"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="url(#half)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="half" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="90%" stop-color="#F5A623"/>
+            <stop offset="90%" stop-color="#ddd"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    </div>
+    <span class="stars-num">4.9</span>
+  </div>
+  <p class="stars-count">Mais de 4.2 mil manicures satisfeitas</p>
+
+  <p class="section-subtitle">Veja o que outras manicures estão dizendo:</p>
+
+  <!-- COMENTÁRIOS ESTILO FACEBOOK -->
+  <div class="fb-comments-wrap">
+    <div class="fb-comments">
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil1.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">ana.naildesign</span>
+              <span class="fb-text">Gente, minhas fotos de nail art ficaram incríveis! As clientes já tão pedindo pelos looks que postei 😍💅</span>
+            </div>
+            <div class="fb-react-pill">👍❤️ 18</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span class="liked">Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">4 sem</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil2.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">jessica.unhas</span>
+              <span class="fb-text">Comprei, testei e aprovei. Meu perfil do Instagram cresceu muito depois que comecei a usar! 💅</span>
+            </div>
+            <div class="fb-react-pill">❤️ 24</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span>Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">4 sem</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil3.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">carol.nailsoficial</span>
+              <span class="fb-text">Eu amei demais! Indicando pra todas as manicures que conheço 🔥🔥</span>
+            </div>
+            <div class="fb-react-pill">❤️😍 31</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span class="liked">Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">4 sem</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil4.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">mi.unhasdecoradas</span>
+              <span class="fb-text">Já estou usando e as fotos das minhas nail arts ficaram profissionais! Siga @mi.unhasdecoradas pra ver 🤩</span>
+            </div>
+            <div class="fb-react-pill">👍❤️😍 57</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span class="liked">Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">9 d</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil5.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">patricia.nails</span>
+              <span class="fb-text">Uso no meu ateliê de unhas e adorei! As clientes ficam encantadas com as fotos 💅❤️</span>
+            </div>
+            <div class="fb-react-pill">❤️ 12</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span>Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">2 d</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil6.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">fernanda.nailart</span>
+              <span class="fb-text">Nunca mais vou tirar foto feia das minhas nail arts. A IA deixa tudo profissional sem precisar de fotógrafo 😂💅</span>
+            </div>
+            <div class="fb-react-pill">😂❤️ 43</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span class="liked">Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">21 h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil7.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">larissa.unhas.design</span>
+              <span class="fb-text">Uso no meu studio de nail design... super recomendo pra qualquer manicure! 🔥🔥🔥</span>
+            </div>
+            <div class="fb-react-pill">🔥❤️ 29</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span>Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">6 d</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-comment">
+        <div class="fb-av" style="background:none;padding:0;overflow:hidden;"><img src="img/perfil8.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
+        <div class="fb-comment-body">
+          <div class="fb-comment-row">
+            <div class="fb-bubble">
+              <span class="fb-name">vania.nailpro</span>
+              <span class="fb-text">É simplesmente maravilhoso! Nunca mexi com IA antes e consegui usar fácil. Minhas fotos de nail art ficaram incríveis, as clientes adoraram. Deus abençoe quem criou isso 🙏❤️</span>
+            </div>
+            <div class="fb-react-pill">❤️🙏😍 86</div>
+          </div>
+          <div class="fb-comment-footer">
+            <span class="liked">Curtir</span>
+            <span>Responder</span>
+            <span class="fba-time">1 sem</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BÔNUS ═══ -->
+<section class="sec-light">
+  <h2 class="bonus-title">Além do Gerador de Fotos <span>você também recebe:</span></h2>
+
+  <div class="bonus-list">
+    <div class="bonus-item">
+      <div class="bonus-thumb"><img src="img/bonus1.png" alt="Bônus 1" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
+      <div class="bonus-text">
+        <strong>Bônus 1: Como vender mais com as fotos geradas por IA</strong>
+      </div>
+    </div>
+    <div class="bonus-item">
+      <div class="bonus-thumb"><img src="img/bonus2.png" alt="Bônus 2" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
+      <div class="bonus-text">
+        <strong>Bônus 2: Biblioteca de Textos Prontos para <span style="color:#fff;text-transform:uppercase;">COPIAR E COLAR</span> na IA</strong>
+      </div>
+    </div>
+    <div class="bonus-item">
+      <div class="bonus-thumb"><img src="img/bonus3.png" alt="Bônus 3" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
+      <div class="bonus-text">
+        <strong>Bônus 3: Passo a passo para criar vídeos com IA</strong>
+      </div>
+    </div>
+    <div class="bonus-item">
+      <div class="bonus-thumb"><img src="img/bonus4.png" alt="Bônus 4" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
+      <div class="bonus-text">
+        <strong>Bônus 4: Consultoria de Vendas Online com meus especialistas</strong>
+      </div>
+    </div>
+  </div>
+
+  <p class="price-note">No total isso tudo deveria custar mais de <s>R$127</s></p>
+  <p class="value-text">Mas somente <span>Hoje você leva TUDO</span> por um valor simbólico!</p>
+
+</section>
+
+<!-- ═══ COUNTDOWN + PREÇO ═══ -->
+<section class="sec-purple">
+  <!-- card branco -->
+  <div style="background:#fff;border-radius:20px;padding:26px 18px;margin:0 2px;box-shadow:0 8px 40px rgba(0,0,0,0.35);">
+
+    <img src="img/produto.png" alt="Produto" style="width:75%;display:block;border-radius:12px;margin:0 auto 20px;">
+
+    <p class="countdown-label" style="color:#1a0827;">Essa oferta acaba em:</p>
+
+    <div class="countdown-row">
+      <div class="countdown-box">
+        <span class="countdown-num" id="mins">00</span>
+        <span class="countdown-unit">Minutos</span>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="secs">15</span>
+        <span class="countdown-unit">Segundos</span>
+      </div>
+    </div>
+
+    <p class="countdown-note" style="color:#333;">Ainda dá tempo! <span style="color:#F5A623;">Vagas limitadas</span></p>
+
+    <div style="margin-top:20px;">
+      <p class="price-de">De R$127,00</p>
+      <p class="price-por" style="color:#444;">por apenas 9x de:</p>
+      <p class="price-main">R$19,90</p>
+      <div class="badge-vitalicio">Acesso Vitalício</div>
+    </div>
+
+    <a href="https://pay.kirvano.com/b2925e81-3308-4aac-8bfb-9172b55b13bd" class="btn-green">QUERO FOTOS<br>QUE VENDEM</a>
+
+    <div class="trust-row">
+      <div class="trust-item" style="color:#555;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" fill="#22C55E"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.5" fill="#fff"/></svg>
+        Compra<br>100% segura
+      </div>
+      <div class="trust-item" style="color:#555;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5 3.5 9.3 8 10.9C16.5 20.3 20 16 20 11V5l-8-3z" fill="#9B30FF"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Pagamento<br>Único
+      </div>
+      <div class="trust-item" style="color:#555;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#F5A623"/><path d="M13 2.05v6.95h5l-7 13v-6.95H6L13 2.05z" fill="#fff"/></svg>
+        Acesso<br>Imediato
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ GARANTIA ═══ -->
+<div class="guarantee-sec">
+  <img src="img/garantia.png" alt="Garantia 7 dias" style="width:130px;display:block;margin:0 auto 20px;">
+  <h3 class="gar-title">Garantia de 7 Dias</h3>
+  <p class="gar-text">Use o método Gerador de Fotos que Vendem. Se não facilitar sua vida ou não for pra você, devolvemos <strong>100% do seu dinheiro. Sem burocracia.</strong></p>
+</div>
+
+<!-- ═══ AUTORES ═══ -->
+<section class="authors-sec">
+  <h2 class="authors-title">Quem somos <span>nós?</span></h2>
+
+  <p class="authors-text">
+    <strong>Camila Rocha, Mentora de Manicures.</strong> <span class="t-purple">Mais de <strong>10 anos</strong> ajudando manicures a aumentarem suas vendas, mais de 95 Mil Seguidoras</span> e <strong>mais de 20.000 alunas com vidas transformadas.</strong><br><br>
+    <strong>Yago Oliveira, especialista em Inteligência Artificial</strong> e mais de <strong>3 anos</strong> implementando soluções de IA em negócios.<br><br>
+    Somos uma <strong>equipe focada em facilitar a vida de manicures.</strong><br><br>
+    <span class="t-purple">Criamos soluções para quem quer vender mais, sem precisar virar especialista em tecnologia.</span><br><br>
+    <strong>Já ajudamos milhares de manicures a alcançarem crescimentos expressivos.</strong>
+  </p>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-sec">
+  <h2 class="faq-title">Perguntas Frequentes</h2>
+  <div class="faq-list">
+
+    <div class="faq-item open">
+      <button class="faq-btn" onclick="toggleFaq(this)">O acesso é Vitalício? <span class="faq-arrow">∧</span></button>
+      <div class="faq-body">Sim, você terá seu acesso pra sempre!</div>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-btn" onclick="toggleFaq(this)">Preciso aparecer nas fotos e vídeos? <span class="faq-arrow">∧</span></button>
+      <div class="faq-body">Não. O robô faz as fotos e os vídeos sem você precisar aparecer!</div>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-btn" onclick="toggleFaq(this)">Consigo fazer pelo celular? <span class="faq-arrow">∧</span></button>
+      <div class="faq-body">Sim. <span class="t-purple">Todo o processo pode ser feito pelo celular ou computador.</span></div>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-btn" onclick="toggleFaq(this)">Funciona pra quais produtos? <span class="faq-arrow">∧</span></button>
+      <div class="faq-body">Funciona para <span class="t-purple">todo tipo de produto!</span></div>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-btn" onclick="toggleFaq(this)">Quantas imagens consigo gerar por dia? <span class="faq-arrow">∧</span></button>
+      <div class="faq-body"><span class="t-purple">Você consegue gerar cerca de 20 imagens por dia,</span> um bom limite para você não se preocupar.</div>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-btn" onclick="toggleFaq(this)">Quanto tempo leva pra fazer a imagem? <span class="faq-arrow">∧</span></button>
+      <div class="faq-body">Normalmente em menos de <span class="t-purple">30 segundos sua imagem já está pronta.</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-sec">
+  <h2 class="final-title">Suas próximas fotos<br>já podem começar<br>a vender hoje!</h2>
+
+  <div class="final-check">
+    <span class="check-icon">✓</span>
+    Acesso Vitalício
+  </div>
+
+  <a href="https://pay.kirvano.com/b2925e81-3308-4aac-8bfb-9172b55b13bd" class="btn-green">QUERO ACESSAR<br>AGORA</a>
+
+  <div class="trust-row">
+    <div class="trust-item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" fill="#22C55E"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#22C55E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.5" fill="#fff"/></svg>
+      Compra<br>100% segura
+    </div>
+    <div class="trust-item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5 3.5 9.3 8 10.9C16.5 20.3 20 16 20 11V5l-8-3z" fill="#9B30FF"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pagamento<br>Único
+    </div>
+    <div class="trust-item">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#F5A623"/><path d="M13 2.05v6.95h5l-7 13v-6.95H6L13 2.05z" fill="#fff"/></svg>
+      Acesso<br>Imediato
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2026 Gerador de Fotos que Vendem.<br>Todos os direitos reservados.</p>
+</footer>
+
+<!-- NOTIFICAÇÃO DE VENDA -->
+<div id="sale-notif" style="
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#fff;
+  border-radius:10px;
+  padding:10px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.18);
+  z-index:9999;
+  max-width:280px;
+  width:85%;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s;
+  opacity:0;
+  border-left:4px solid #22C55E;
+">
+  <div id="sale-name" style="font-size:13px;font-weight:700;color:#1a1a1a;font-family:'Montserrat',sans-serif;"></div>
+  <div style="font-size:11px;color:#22C55E;font-weight:600;font-family:'Montserrat',sans-serif;">✓ acabou de comprar agora</div>
+</div>
+
+<script>
+  // Countdown
+  let total = 15;
+  const secsEl = document.getElementById('secs');
+  const minsEl = document.getElementById('mins');
+  setInterval(() => {
+    if (total <= 0) { total = 60 * 15; }
+    total--;
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    minsEl.textContent = String(m).padStart(2,'0');
+    secsEl.textContent = String(s).padStart(2,'0');
+  }, 1000);
+
+  // Notificações de venda
+  const nomes = [
+    'Ana Paula','Fernanda S.','Juliana M.','Camila R.','Beatriz L.',
+    'Larissa T.','Priscila A.','Tatiana F.','Renata C.','Vanessa O.',
+    'Gabriela N.','Carolina B.','Amanda K.','Patricia V.','Mariana G.',
+    'Aline S.','Cristiane P.','Leticia R.','Natalia M.','Bruna F.',
+    'Simone A.','Debora L.','Elaine C.','Luciana T.','Fabiana R.'
+  ];
+  const cores = [
+    'linear-gradient(135deg,#f093fb,#f5576c)',
+    'linear-gradient(135deg,#4facfe,#00f2fe)',
+    'linear-gradient(135deg,#43e97b,#38f9d7)',
+    'linear-gradient(135deg,#fa709a,#fee140)',
+    'linear-gradient(135deg,#a18cd1,#fbc2eb)',
+    'linear-gradient(135deg,#667eea,#764ba2)',
+    'linear-gradient(135deg,#f6d365,#fda085)'
+  ];
+
+  function showSaleNotif() {
+    const notif = document.getElementById('sale-notif');
+    const nameEl = document.getElementById('sale-name');
+    const nome = nomes[Math.floor(Math.random() * nomes.length)];
+    nameEl.textContent = nome;
+    // entra
+    notif.style.transform = 'translateX(-50%) translateY(0)';
+    notif.style.opacity = '1';
+    // sai após 2.5s
+    setTimeout(() => {
+      notif.style.transform = 'translateX(-50%) translateY(100px)';
+      notif.style.opacity = '0';
+    }, 2500);
+  }
+
+  // primeira aparição em 5s, depois a cada 50s
+  setTimeout(() => {
+    showSaleNotif();
+    setInterval(showSaleNotif, 50000);
+  }, 5000);
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    item.classList.toggle('open');
+    btn.querySelector('.faq-arrow').textContent = item.classList.contains('open') ? '∧' : '∨';
+  }
+</script>
+</body>
+</html>
